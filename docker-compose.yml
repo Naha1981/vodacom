@@ -1,0 +1,161 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: vodacom_ai
+      POSTGRES_USER: vodacom_user
+      POSTGRES_PASSWORD: vodacom_password_2024
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vodacom_user -d vodacom_ai"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - vodacom_network
+
+  # Fraud Detection Service
+  fraud_service:
+    build: 
+      context: ./backend/fraud_service
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - DATABASE_URL=postgresql://vodacom_user:vodacom_password_2024@postgres:5432/vodacom_ai
+      - PYTHONPATH=/app:/app/mock_data:/app/connectors
+    volumes:
+      - ./mock_data:/app/mock_data:ro
+      - ./connectors:/app/connectors:ro
+      - ./data_loader.py:/app/data_loader.py:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8001/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - vodacom_network
+
+  # Churn Prediction Service
+  churn_service:
+    build: 
+      context: ./backend/churn_service
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - DATABASE_URL=postgresql://vodacom_user:vodacom_password_2024@postgres:5432/vodacom_ai
+      - PYTHONPATH=/app:/app/mock_data:/app/connectors
+    volumes:
+      - ./mock_data:/app/mock_data:ro
+      - ./connectors:/app/connectors:ro
+      - ./data_loader.py:/app/data_loader.py:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8002/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - vodacom_network
+
+  # Maintenance Prediction Service
+  maintenance_service:
+    build: 
+      context: ./backend/maintenance_service
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8003"
+    environment:
+      - DATABASE_URL=postgresql://vodacom_user:vodacom_password_2024@postgres:5432/vodacom_ai
+      - PYTHONPATH=/app:/app/mock_data:/app/connectors
+    volumes:
+      - ./mock_data:/app/mock_data:ro
+      - ./connectors:/app/connectors:ro
+      - ./data_loader.py:/app/data_loader.py:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8003/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - vodacom_network
+
+  # Aggregator Service
+  aggregator:
+    build: 
+      context: ./backend/aggregator
+      dockerfile: Dockerfile
+    ports:
+      - "8004:8004"
+    environment:
+      - DATABASE_URL=postgresql://vodacom_user:vodacom_password_2024@postgres:5432/vodacom_ai
+      - FRAUD_SERVICE_URL=http://fraud_service:8001
+      - CHURN_SERVICE_URL=http://churn_service:8002
+      - MAINTENANCE_SERVICE_URL=http://maintenance_service:8003
+      - PYTHONPATH=/app:/app/mock_data:/app/connectors
+    volumes:
+      - ./mock_data:/app/mock_data:ro
+      - ./connectors:/app/connectors:ro
+      - ./data_loader.py:/app/data_loader.py:ro
+    depends_on:
+      - fraud_service
+      - churn_service 
+      - maintenance_service
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8004/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - vodacom_network
+
+  # Vodacom API Simulator (for realistic demo data)
+  vodacom_simulator:
+    build:
+      context: ./vodacom_simulator
+      dockerfile: Dockerfile
+    ports:
+      - "6000:6000"
+    environment:
+      - FLASK_ENV=development
+    networks:
+      - vodacom_network
+
+  # Frontend Dashboard
+  dashboard:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:80"
+    depends_on:
+      - aggregator
+      - vodacom_simulator
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    networks:
+      - vodacom_network
+
+volumes:
+  postgres_data:
+
+networks:
+  vodacom_network:
+    driver: bridge

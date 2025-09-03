@@ -1,0 +1,70 @@
+{
+  "churn_predictions": [
+    {
+      "subscriber_id": "266_12345678",
+      "customer_name": "Thabo Mokoena",
+      "subscription_date": "2022-03-15",
+      "plan": "Vodacom Smart M",
+      "monthly_usage_mb": 2500,
+      "call_minutes": 450,
+      "sms_count": 120,
+      "complaints_last_6months": 0,
+      "payment_delays": 1,
+      "churn_probability": 0.23,
+      "risk_level": "Low",
+      "predicted_churn_date": null,
+      "last_analyzed": "2025-09-02T10:00:00Z"
+    },
+    {
+      "subscriber_id": "266_98765432",
+      "customer_name": "Mamello Sekhaba", 
+      "subscription_date": "2021-08-22",
+      "plan": "Vodacom Smart L",
+      "monthly_usage_mb": 850,
+      "call_minutes": 120,
+      "sms_count": 25,
+      "complaints_last_6months": 3,
+      "payment_delays": 4,
+      "churn_probability": 0.78,
+      "risk_level": "High",
+      "predicted_churn_date": "2025-10-15",
+      "last_analyzed": "2025-09-02T10:00:00Z"
+    },
+    {
+      "subscriber_id": "266_55512234",
+      "customer_name": "Palesa Mthembu",
+      "subscription_date": "2023-01-10", 
+      "plan": "Vodacom Smart S",
+      "monthly_usage_mb": 1200,
+      "call_minutes": 200,
+      "sms_count": 80,
+      "complaints_last_6months": 1,
+      "payment_delays": 0,
+      "churn_probability": 0.45,
+      "risk_level": "Medium",
+      "predicted_churn_date": null,
+      "last_analyzed": "2025-09-02T10:00:00Z"
+    },
+    {
+      "subscriber_id": "266_77788899",
+      "customer_name": "Lerato Mohapi",
+      "subscription_date": "2020-11-05",
+      "plan": "Vodacom Smart XL", 
+      "monthly_usage_mb": 500,
+      "call_minutes": 50,
+      "sms_count": 10,
+      "complaints_last_6months": 5,
+      "payment_delays": 6,
+      "churn_probability": 0.92,
+      "risk_level": "Critical",
+      "predicted_churn_date": "2025-09-20",
+      "last_analyzed": "2025-09-02T10:00:00Z"
+    }
+  ],
+  "metadata": {
+    "last_updated": "2025-09-02T10:00:00Z",
+    "total_subscribers_analyzed": 4,
+    "source": "vodacom_churn_analytics_system",
+    "model_version": "v2.1.3"
+  }
+}

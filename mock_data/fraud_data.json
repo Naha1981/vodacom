@@ -1,0 +1,57 @@
+{
+  "fraud_transactions": [
+    {
+      "transaction_id": "VF_TX_001234",
+      "subscriber_id": "266_12345678",
+      "timestamp": "2025-09-02T09:15:30Z",
+      "amount": 850.50,
+      "transaction_type": "airtime_purchase",
+      "location": "Maseru",
+      "device_imei": "355467096325478",
+      "risk_score": 25,
+      "flagged": false,
+      "reason": "normal_pattern"
+    },
+    {
+      "transaction_id": "VF_TX_001235", 
+      "subscriber_id": "266_98765432",
+      "timestamp": "2025-09-02T09:45:15Z",
+      "amount": 15000.00,
+      "transaction_type": "mobile_money_transfer",
+      "location": "Maseru",
+      "device_imei": "355467096325479",
+      "risk_score": 95,
+      "flagged": true,
+      "reason": "high_amount_unusual_location"
+    },
+    {
+      "transaction_id": "VF_TX_001236",
+      "subscriber_id": "266_55512234",
+      "timestamp": "2025-09-02T10:30:22Z", 
+      "amount": 2500.75,
+      "transaction_type": "data_bundle",
+      "location": "Mafeteng",
+      "device_imei": "355467096325480",
+      "risk_score": 40,
+      "flagged": false,
+      "reason": "normal_pattern"
+    },
+    {
+      "transaction_id": "VF_TX_001237",
+      "subscriber_id": "266_77788899",
+      "timestamp": "2025-09-02T11:00:45Z",
+      "amount": 25000.00,
+      "transaction_type": "mobile_money_transfer", 
+      "location": "Unknown",
+      "device_imei": "355467096325481",
+      "risk_score": 89,
+      "flagged": true,
+      "reason": "high_amount_multiple_attempts"
+    }
+  ],
+  "metadata": {
+    "last_updated": "2025-09-02T11:00:45Z",
+    "total_records": 4,
+    "source": "vodacom_fraud_detection_system"
+  }
+}

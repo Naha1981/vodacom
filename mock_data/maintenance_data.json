@@ -1,0 +1,74 @@
+{
+  "maintenance_alerts": [
+    {
+      "alert_id": "VF_MAINT_001",
+      "device_id": "TOWER_MASERU_001",
+      "device_type": "Cell Tower",
+      "location": "Maseru Central",
+      "coordinates": [-29.3167, 27.4833],
+      "alert_type": "temperature_warning",
+      "temperature_celsius": 75,
+      "error_count": 2,
+      "status": "Warning",
+      "predicted_failure_probability": 0.35,
+      "predicted_failure_date": "2025-09-15",
+      "last_maintenance": "2025-08-15",
+      "next_scheduled_maintenance": "2025-10-15",
+      "created_at": "2025-09-02T08:30:00Z"
+    },
+    {
+      "alert_id": "VF_MAINT_002",
+      "device_id": "ROUTER_MAFETENG_003",
+      "device_type": "Network Router",
+      "location": "Mafeteng District",
+      "coordinates": [-29.8236, 27.2372],
+      "alert_type": "critical_failure",
+      "temperature_celsius": 95,
+      "error_count": 8,
+      "status": "Critical",
+      "predicted_failure_probability": 0.89,
+      "predicted_failure_date": "2025-09-05",
+      "last_maintenance": "2025-07-20",
+      "next_scheduled_maintenance": "2025-09-03",
+      "created_at": "2025-09-02T09:15:00Z"
+    },
+    {
+      "alert_id": "VF_MAINT_003",
+      "device_id": "TOWER_LERIBE_002",
+      "device_type": "Cell Tower",
+      "location": "Leribe Town",
+      "coordinates": [-28.8719, 28.0378],
+      "alert_type": "routine_check",
+      "temperature_celsius": 42,
+      "error_count": 0,
+      "status": "OK",
+      "predicted_failure_probability": 0.12,
+      "predicted_failure_date": null,
+      "last_maintenance": "2025-08-25",
+      "next_scheduled_maintenance": "2025-11-25",
+      "created_at": "2025-09-02T10:00:00Z"
+    },
+    {
+      "alert_id": "VF_MAINT_004",
+      "device_id": "SWITCH_MOHALES_001",
+      "device_type": "Network Switch",
+      "location": "Mohale's Hoek",
+      "coordinates": [-30.1569, 27.4786],
+      "alert_type": "performance_degradation",
+      "temperature_celsius": 82,
+      "error_count": 5,
+      "status": "Warning",
+      "predicted_failure_probability": 0.67,
+      "predicted_failure_date": "2025-09-10",
+      "last_maintenance": "2025-06-30",
+      "next_scheduled_maintenance": "2025-09-05",
+      "created_at": "2025-09-02T11:30:00Z"
+    }
+  ],
+  "metadata": {
+    "last_updated": "2025-09-02T11:30:00Z",
+    "total_devices_monitored": 4,
+    "source": "vodacom_network_monitoring_system",
+    "monitoring_version": "v3.2.1"
+  }
+}
